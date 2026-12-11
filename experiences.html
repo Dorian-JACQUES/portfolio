@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expériences &amp; Missions | Dorian JACQUES</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Portfolio <span>Dorian JACQUES</span></a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="">Accueil</a>
+                <a href="profil.html" class="">Profil & CV</a>
+                <a href="ecole.html" class="">École</a>
+                <a href="experiences.html" class="active">Expériences</a>
+                <a href="competences.html" class="">Compétences</a>
+                <a href="contact.html" class="btn-nav ">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-btn" aria-label="Changer le thème" title="Mode sombre / clair">🌓</button>
+                <button id="menuToggle" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+<section class="page-banner">
+    <div class="container">
+        <span class="tag">Parcours professionnel</span>
+        <h1>Expériences & Réalisations</h1>
+        <p>Missions techniques réalisées lors de mes stages en entreprise.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Filtres par domaine -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">Toutes les missions</button>
+            <button class="filter-btn" data-filter="systeme">Systèmes & Support</button>
+            <button class="filter-btn" data-filter="reseau">Réseau & Déploiement</button>
+            <button class="filter-btn" data-filter="hardware">Hardware & Parc</button>
+        </div>
+
+        <div class="missions-list" id="missionsGrid">
+                            <article class="card mission-full-card" data-category="systeme">
+                    <div class="card-top">
+                        <span class="tag">Systèmes &amp; Support</span>
+                        <span class="period">Mai - Juil. 2025 &amp; Oct. - Déc. 2025</span>
+                    </div>
+
+                    <h2>Administration Active Directory &amp; Support GLPI (N1 à N3)</h2>
+                    <p class="company-name">Vulcain Engineering Group — Stagiaire Support Informatique</p>
+                    <p>Au sein du service informatique de Vulcain Engineering Group, intervention sur le support utilisateurs et l&#039;administration quotidienne de l&#039;annuaire d&#039;entreprise.</p>
+
+                    <h4>Réalisations concrètes :</h4>
+                    <ul class="clean-list">
+                                                    <li>Traitement, qualification et résolution des tickets d&#039;incidents (Niveaux 1, 2 et 3) sous GLPI.</li>
+                                                    <li>Création, modification et gestion des droits d&#039;accès et groupes de sécurité dans Active Directory.</li>
+                                                    <li>Attribution et suivi du parc informatique via la plateforme Simus.</li>
+                                                    <li>Diagnostic matériel avancé et réparation physique des postes de travail.</li>
+                                            </ul>
+
+                    <div class="tech-tags">
+                                                    <span>Active Directory</span>
+                                                    <span>GLPI</span>
+                                                    <span>Simus</span>
+                                                    <span>Windows 10/11</span>
+                                                    <span>Support N1-N3</span>
+                                            </div>
+                </article>
+                            <article class="card mission-full-card" data-category="reseau">
+                    <div class="card-top">
+                        <span class="tag">Déploiement &amp; Réseau</span>
+                        <span class="period">2025</span>
+                    </div>
+
+                    <h2>Migration de domaines &amp; Déploiement de postes</h2>
+                    <p class="company-name">Vulcain Engineering Group — Stagiaire Support Informatique</p>
+                    <p>Accompagnement des évolutions d&#039;infrastructure nécessitant le changement de domaine et l&#039;intégration de nouveaux collaborateurs.</p>
+
+                    <h4>Réalisations concrètes :</h4>
+                    <ul class="clean-list">
+                                                    <li>Préparation, masterisation et configuration logicielle des postes avant remise aux utilisateurs.</li>
+                                                    <li>Bascule de postes existants vers de nouveaux domaines Active Directory et segments réseau.</li>
+                                                    <li>Vérification de la connectivité réseau, des lecteurs partagés et des stratégies de groupe (GPO).</li>
+                                            </ul>
+
+                    <div class="tech-tags">
+                                                    <span>Migration Domaine</span>
+                                                    <span>Réseau TCP/IP</span>
+                                                    <span>Déploiement OS</span>
+                                                    <span>GPO</span>
+                                            </div>
+                </article>
+                            <article class="card mission-full-card" data-category="reseau">
+                    <div class="card-top">
+                        <span class="tag">Infrastructure &amp; Réseau</span>
+                        <span class="period">Juin - Juil. 2024</span>
+                    </div>
+
+                    <h2>Déploiement réseau &amp; Déménagement d&#039;agences IT</h2>
+                    <p class="company-name">CARAC — Stagiaire Informatique</p>
+                    <p>Stage informatique au sein de la mutuelle CARAC axé sur la continuité de service matérielle et réseau des agences.</p>
+
+                    <h4>Réalisations concrètes :</h4>
+                    <ul class="clean-list">
+                                                    <li>Configuration de l&#039;adressage IP des postes de travail et brassage / raccordement réseau.</li>
+                                                    <li>Logistique IT complète : démontage, transport sécurisé et réinstallation des infrastructures d&#039;agences.</li>
+                                                    <li>Tests de validation réseau et remise en service opérationnelle pour les conseillers.</li>
+                                            </ul>
+
+                    <div class="tech-tags">
+                                                    <span>Adressage IP</span>
+                                                    <span>Brassage Réseau</span>
+                                                    <span>Infrastructure IT</span>
+                                                    <span>Logistique</span>
+                                            </div>
+                </article>
+                            <article class="card mission-full-card" data-category="hardware">
+                    <div class="card-top">
+                        <span class="tag">Hardware &amp; Parc</span>
+                        <span class="period">Juin - Juil. 2024</span>
+                    </div>
+
+                    <h2>Maintenance Hardware &amp; Gestion de stock informatique</h2>
+                    <p class="company-name">CARAC — Stagiaire Informatique</p>
+                    <p>Maintien en condition opérationnelle du parc matériel et optimisation de la traçabilité des équipements.</p>
+
+                    <h4>Réalisations concrètes :</h4>
+                    <ul class="clean-list">
+                                                    <li>Diagnostic de pannes matérielles, remplacement de composants et upgrade (RAM, SSD) des PC.</li>
+                                                    <li>Gestion de stock : inventaire rigoureux, étiquetage et suivi des entrées/sorties du matériel.</li>
+                                                    <li>Montage et tests de stabilité matérielle des postes.</li>
+                                            </ul>
+
+                    <div class="tech-tags">
+                                                    <span>Diagnostic Hardware</span>
+                                                    <span>Upgrade PC</span>
+                                                    <span>Inventaire &amp; Stock</span>
+                                                    <span>Maintenance</span>
+                                            </div>
+                </article>
+                    </div>
+    </div>
+</section>
+
+<script>
+    // Filtrage dynamique des expériences
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const missionCards = document.querySelectorAll('.mission-full-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+
+            missionCards.forEach(card => {
+                card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+            });
+        });
+    });
+</script>
+
+</main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>© 2026 Portfolio Dorian JACQUES — BTS SIO SISR (MediaSchool IRIS, Paris 17e)</p>
+            <div class="footer-actions">
+                <a href="https://www.linkedin.com/in/dorian-jacques-4210a6373/" target="_blank" rel="noopener noreferrer" class="btn btn-social btn-linkedin btn-sm">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/Dorian-JACQUES" target="_blank" rel="noopener noreferrer" class="btn btn-social btn-github btn-sm">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+                    GitHub
+                </a>
+                <a href="profil.html#cv-section" class="btn btn-outline btn-sm">Mon CV</a>
+                <a href="contact.html" class="btn btn-primary btn-sm">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+            });
+        }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>
