@@ -1,0 +1,36 @@
+Algo : prix
+Déclaration
+    tabprix : tableau [10] de reel
+    prixmin, prixmax, moy, mediane, somme : reel
+    i : entier
+Début
+    //saisir et stocker les prix dans le tableau tabprix
+    pour i allant de 1 à 10 faire
+        Afficher ("Saisir le prix : ")
+        Saisir (tabprix[i])
+    Fin pour
+
+    //on détermine le prix min, max et moyen
+    somme <- 0
+    prixmin <- tabprix[1]
+    prixmax <- tabprix[1]
+    pour i allant de 1 à 10 faire
+        Si tabprix[i] < prixmin
+            Alors prixmin <- tabprix[i]
+        Finsi
+        Si tabprix[i] > prixmax
+            Alors prixmax <- tabprix[i]
+        Finsi
+        somme <- somme + tabprix[i]
+    Fin pour
+
+    //on calcule la mediane et la moyenne
+    moy <- somme / 10
+    mediane <- (prixmin + prixmax) / 2
+
+    //on affiche les résultats
+    Afficher ("Le prix min est de : ", prixmin)
+    Afficher ("Le prix max est de : ", prixmax)
+    Afficher ("La moyenne des prix est de : ", moy)
+    Afficher ("La mediane des prix est de : ", mediane)
+Fin

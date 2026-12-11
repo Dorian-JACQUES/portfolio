@@ -1,0 +1,11 @@
+Algo : pair_impair
+Déclaration
+    nb : entier
+Début
+    Afficher ("Donner un nombre : ")
+    Saisir (nb)
+    Si nb % 2 = 0
+        Alors Afficher ("C'est un nombre pair")
+        Sinon Afficher ("C'est un nombre impair")
+    Finsi
+Fin pair_impair

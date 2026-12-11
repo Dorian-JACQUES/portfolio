@@ -1,0 +1,14 @@
+Algo : moyenne
+Déclaration
+    n1, n2, n3, s, m : réel
+Début
+    Afficher ("Note 1 : ")
+    Saisir (n1)
+    Afficher ("Note 2 : ")
+    Saisir (n2)
+    Afficher ("Note 3 : ")
+    Saisir (n3)
+    s <- n1 + n2 + n3
+    m <- s / 3
+    Afficher ("La moyenne est : ", m)
+Fin moyenne
