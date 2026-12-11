@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon École — MediaSchool IRIS Paris 17e | Portfolio Dorian JACQUES</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Portfolio <span>Dorian JACQUES</span></a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="">Accueil</a>
+                <a href="profil.html" class="">Profil & CV</a>
+                <a href="ecole.html" class="active">École</a>
+                <a href="experiences.html" class="">Expériences</a>
+                <a href="competences.html" class="">Compétences</a>
+                <a href="tp.html" class="">TP</a>
+                <a href="contact.html" class="btn-nav ">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-btn" aria-label="Changer le thème" title="Mode sombre / clair">🌓</button>
+                <button id="menuToggle" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+<section class="page-banner">
+    <div class="container">
+        <span class="tag">Établissement de formation</span>
+        <h1>MediaSchool IRIS — Campus Paris 17e</h1>
+        <p>Membre du groupe MediaSchool (École supérieure privée d&#039;informatique et du numérique)</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container two-cols">
+        <div class="card">
+            <h3>Présentation de l'école & Rythme</h3>
+            <p>
+                Située au cœur du <strong>17e arrondissement de Paris</strong>, l'école <strong>IRIS</strong> (membre du groupe <strong>MediaSchool</strong>) est un établissement d'enseignement supérieur privé spécialisé dans les métiers de l'informatique, des réseaux, du développement et de la cybersécurité.
+            </p>
+            <p>
+                Après y avoir suivi mon cursus secondaire au <strong>Lycée IRIS</strong> (obtention du Bac Pro CIEL avec Mention Très Bien), j'y poursuis désormais mon <strong>BTS SIO option SISR en alternance</strong> (promotion 2026 - 2028) sur un rythme de <strong>3 jours en entreprise / 2 jours à l&#039;école</strong>.
+            </p>
+
+            <div class="info-list">
+                <div><strong>📅 Rythme d'alternance :</strong> 3 jours en entreprise / 2 jours à l&#039;école</div>
+                <div><strong>📍 Adresse du campus :</strong> 6-8 Impasse des 2 Cousins, 75017 Paris</div>
+                <div><strong>📞 Standard accueil :</strong> <a href="tel:+33144018670">01 44 01 86 70</a></div>
+                <div><strong>🌐 Site officiel :</strong> <a href="https://ecoleiris.fr/campus/paris" target="_blank" rel="noopener noreferrer">ecoleiris.fr/campus/paris ↗</a></div>
+            </div>
+
+            <div style="margin-top: 1.25rem;">
+                <h4>🚇 Accès & Transports :</h4>
+                <ul class="clean-list" style="margin-top: 0.5rem;">
+                                            <li>Métro : Ligne 3 (Porte de Champerret / Pereire)</li>
+                                            <li>RER : Ligne C (Pereire - Levallois)</li>
+                                            <li>Bus : Lignes 84, 92, 93, 163, 164, PC1, PC3</li>
+                                    </ul>
+            </div>
+        </div>
+
+        <div class="card map-card">
+            <div class="map-header">
+                <h3>Localisation du Campus</h3>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=6-8+Impasse+des+2+Cousins+75017+Paris" target="_blank" rel="noopener noreferrer" class="btn-small">
+                    Ouvrir dans Google Maps ↗
+                </a>
+            </div>
+            <div class="map-container">
+                <iframe
+                    src="https://maps.google.com/maps?q=6-8%20Impasse%20des%202%20Cousins,%2075017%20Paris&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                    class="map-iframe"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Carte de localisation MediaSchool IRIS Paris 17e">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-alt">
+    <div class="container">
+        <div class="section-header">
+            <h2>Le BTS SIO — Option SISR</h2>
+            <p>Solutions d'Infrastructure, Systèmes et Réseaux (Bac +2 — Diplôme d'État).</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="card">
+                <h3>🖥️ Administration Systèmes</h3>
+                <p>Installation, configuration et maintenance des serveurs Windows Server et Linux (Debian/Ubuntu), gestion d'annuaires Active Directory et stratégies de groupe (GPO).</p>
+            </div>
+
+            <div class="card">
+                <h3>🌐 Architecture & Réseaux</h3>
+                <p>Conception d'architectures réseau, adressage IP, routage, commutation (VLAN), mise en place de services réseau (DNS, DHCP, VPN) et supervision.</p>
+            </div>
+
+            <div class="card">
+                <h3>🔒 Cybersécurité des Infrastructures</h3>
+                <p>Protection des données et des accès, pare-feu, sécurisation des postes et serveurs, gestion des sauvegardes et plans de continuité d'activité.</p>
+            </div>
+
+            <div class="card">
+                <h3>📋 Support & Gestion de Projet IT</h3>
+                <p>Gestion des incidents et du parc informatique (ITIL / GLPI), rédaction de documentations techniques et réalisation de projets professionnels en alternance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>© 2026 Portfolio Dorian JACQUES — BTS SIO SISR (MediaSchool IRIS, Paris 17e)</p>
+            <div class="footer-actions">
+                <a href="https://www.linkedin.com/in/dorian-jacques-4210a6373/" target="_blank" rel="noopener noreferrer" class="btn btn-social btn-linkedin btn-sm">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/Dorian-JACQUES" target="_blank" rel="noopener noreferrer" class="btn btn-social btn-github btn-sm">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+                    GitHub
+                </a>
+                <a href="profil.html#cv-section" class="btn btn-outline btn-sm">Mon CV</a>
+                <a href="contact.html" class="btn btn-primary btn-sm">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+            });
+        }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>

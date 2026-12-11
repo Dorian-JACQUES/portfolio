@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices &amp; TP Exécutables | Portfolio Dorian JACQUES</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Portfolio <span>Dorian JACQUES</span></a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="">Accueil</a>
+                <a href="profil.html" class="">Profil & CV</a>
+                <a href="ecole.html" class="">École</a>
+                <a href="experiences.html" class="">Expériences</a>
+                <a href="competences.html" class="">Compétences</a>
+                <a href="tp.html" class="active">TP</a>
+                <a href="contact.html" class="btn-nav ">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-btn" aria-label="Changer le thème" title="Mode sombre / clair">🌓</button>
+                <button id="menuToggle" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+<style>
+/* Mise en page compacte et compatible Mode Clair / Mode Sombre */
+.tp-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tp-filter-btn {
+    padding: 0.48rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.tp-filter-btn.active,
+.tp-filter-btn:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .tp-filter-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .tp-filter-btn.active,
+[data-theme="dark"] .tp-filter-btn:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.exo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+@media (max-width: 960px) {
+    .exo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.exo-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    border-radius: 14px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="dark"] .exo-card {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.exo-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.exo-head h3 {
+    margin: 0.35rem 0 0;
+    font-size: 1.08rem;
+    color: #0f172a;
+}
+
+[data-theme="dark"] .exo-head h3 {
+    color: #f8fafc;
+}
+
+.exo-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+[data-theme="dark"] .exo-desc {
+    color: #94a3b8;
+}
+
+.lang-switcher {
+    display: inline-flex;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 0.2rem;
+    gap: 0.2rem;
+}
+
+[data-theme="dark"] .lang-switcher {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+.lang-btn {
+    border: none;
+    background: transparent;
+    color: #334155;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+[data-theme="dark"] .lang-btn {
+    color: #cbd5e1;
+}
+
+.lang-btn:hover {
+    background: rgba(37, 99, 235, 0.15);
+}
+
+.lang-btn.active[data-lang="algo"] {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.lang-btn.active[data-lang="cpp"] {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+.lang-btn.active[data-lang="php"] {
+    background: #7c3aed;
+    color: #ffffff;
+}
+
+.code-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid #334155;
+    border-bottom: none;
+    border-radius: 9px 9px 0 0;
+    font-size: 0.8rem;
+    font-family: Consolas, Monaco, monospace;
+}
+
+.code-mini-actions {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.code-mini-btn {
+    background: #334155;
+    color: #f8fafc;
+    border: none;
+    border-radius: 5px;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.76rem;
+    cursor: pointer;
+}
+
+.code-mini-btn:hover {
+    background: #475569;
+}
+
+.exo-pre {
+    margin: 0;
+    padding: 0.85rem;
+    background: #090d16;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 0 0 9px 9px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    height: 195px;
+    overflow: auto;
+    white-space: pre;
+}
+
+.exo-runner-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.85rem;
+    margin-top: auto;
+}
+
+[data-theme="dark"] .exo-runner-box {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+.exo-inputs-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.55rem;
+    margin-bottom: 0.65rem;
+}
+
+.exo-field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    color: #475569;
+}
+
+[data-theme="dark"] .exo-field label {
+    color: #cbd5e1;
+}
+
+.exo-field input {
+    width: 100%;
+    padding: 0.42rem 0.55rem;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.86rem;
+}
+
+[data-theme="dark"] .exo-field input {
+    background: #1e293b;
+    border-color: #475569;
+    color: #f8fafc;
+}
+
+.run-btn {
+    width: 100%;
+    padding: 0.55rem 0.9rem;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.run-btn:hover {
+    opacity: 0.92;
+}
+
+.exo-terminal {
+    margin-top: 0.65rem;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #090d16;
+    border: 1px solid #334155;
+}
+
+.exo-terminal-bar {
+    padding: 0.3rem 0.65rem;
+    background: #1e293b;
+    color: #38bdf8;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.76rem;
+}
+
+.exo-terminal-out {
+    margin: 0;
+    padding: 0.65rem 0.75rem;
+    color: #4ade80;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    min-height: 62px;
+}
+</style>
+
+<section class="page-banner">
+    <div class="container">
+        <span class="tag">Algorithmique & Programmation • BTS SIO</span>
+        <h1>TP & Exercices Exécutables (Algo, C++, PHP)</h1>
+        <p>Cliquez sur <strong>Algo</strong>, <strong>C++</strong> ou <strong>PHP</strong> sur chaque exercice pour basculer le code et l'exécuter instantanément.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="tp-filters" id="tpFilters">
+            <button type="button" class="tp-filter-btn active" data-filter="all">Tous les exercices (12)</button>
+            <button type="button" class="tp-filter-btn" data-filter="bases">Bases & Boucles</button>
+            <button type="button" class="tp-filter-btn" data-filter="tableaux">Tableaux & Recherche</button>
+            <button type="button" class="tp-filter-btn" data-filter="maths">Maths & Équations</button>
+            <button type="button" class="tp-filter-btn" data-filter="gestion">Gestion & Conversions</button>
+        </div>
+
+        <div class="exo-grid" id="exoGrid">
+                            <article class="exo-card" data-category="bases" data-id="pair_impair">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Bases • Conditions</span>
+                            <h3>01. Nombre Pair ou Impair</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Vérifie si un entier est pair ou impair via le modulo 2.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 pair_impair.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algo : pair_impair
+Déclaration
+    nb : entier
+Début
+    Afficher (&quot;Donner un nombre : &quot;)
+    Saisir (nb)
+    Si nb % 2 = 0
+        Alors Afficher (&quot;C&#039;est un nombre pair&quot;)
+        Sinon Afficher (&quot;C&#039;est un nombre impair&quot;)
+    Finsi
+Fin pair_impair</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>Entier (n)</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="n"
+                                        value="14"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run pair_impair.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                            <article class="exo-card" data-category="bases" data-id="nombres_pairs">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Bases • Boucles</span>
+                            <h3>02. Affichage des Nombres Pairs</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Affiche tous les entiers pairs compris entre 0 et une limite N.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 nombres_pairs.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algorithme Nombres_Pairs
+Variables
+    i, max : Entier
+Début
+    Lire(max)
+    Pour i &lt;- 0 à max Pas 2 Faire
+        Ecrire(i)
+    FinPour
+Fin</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>Limite (N)</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="max"
+                                        value="20"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run nombres_pairs.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                            <article class="exo-card" data-category="bases" data-id="table">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Bases • Boucles</span>
+                            <h3>03. Table de Multiplication</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Affiche la table de multiplication de 1 à 10 pour un nombre donné.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 table.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algo : table
+Déclaration
+    nb, mult, res : entier
+Début
+    Afficher (&quot;Donner un nombre entier : &quot;)
+    Saisir (nb)
+    Pour mult allant de 1 à 10 faire
+        res &lt;- nb * mult
+        Afficher (mult, &quot; * &quot;, nb, &quot; = &quot;, res)
+    Fin pour
+Fin table</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>Nombre</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="n"
+                                        value="7"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run table.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                            <article class="exo-card" data-category="bases" data-id="diviseurs">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Bases • Arithmétique</span>
+                            <h3>04. Diviseurs d&#039;un Nombre</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Recherche tous les diviseurs entiers positifs d&#039;un nombre.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 diviseurs.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algo : diviseurs
+Déclaration
+    nb, div : entier
+Début
+    Afficher (&quot;Donner un nombre entier : &quot;)
+    Saisir (nb)
+    Pour div allant de 1 à nb faire
+        Si nb % div = 0
+            Alors Afficher (&quot;Diviseur : &quot;, div)
+        Finsi
+    Fin pour
+Fin diviseurs</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>Entier positif (n)</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="n"
+                                        value="24"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run diviseurs.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                            <article class="exo-card" data-category="tableaux" data-id="moyenne">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Tableaux • Calculs</span>
+                            <h3>05. Calcul de Moyenne</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Calcule la moyenne arithmétique d&#039;une liste de notes sur 20.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 moyenne.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algo : moyenne
+Déclaration
+    n1, n2, n3, s, m : réel
+Début
+    Afficher (&quot;Note 1 : &quot;)
+    Saisir (n1)
+    Afficher (&quot;Note 2 : &quot;)
+    Saisir (n2)
+    Afficher (&quot;Note 3 : &quot;)
+    Saisir (n3)
+    s &lt;- n1 + n2 + n3
+    m &lt;- s / 3
+    Afficher (&quot;La moyenne est : &quot;, m)
+Fin moyenne</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>Notes (séparées par virgules)</label>
+                                    <input
+                                        type="text"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="notes"
+                                        value="14, 16.5, 11, 15"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run moyenne.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                            <article class="exo-card" data-category="tableaux" data-id="occurence">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Tableaux • Recherche</span>
+                            <h3>06. Recherche d&#039;Occurrences</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Compte le nombre d&#039;apparitions d&#039;une valeur dans un tableau.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 occurence.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algo : occurence
+Déclaration
+    tab : tableau[10] de entier
+    i, valeur, occ : entier
+Début
+    //remplir le tableau
+    Pour i allant de 1 à 10 faire
+        Afficher (&quot;donner un entier&quot;)
+        Saisir (tab[i])
+    Fin pour
+    //demander la valeur à rechercher
+    Afficher (&quot;donner la valeur à rechercher&quot;)
+    Saisir (valeur)
+
+    //compter le nombre d&#039;occurence avec une boucle
+    occ &lt;- 0
+    Pour i allant de 1 à 10 faire
+        Si tab[i] = valeur
+            Alors occ &lt;- occ + 1
+        Finsi
+    Fin pour
+
+
+    Afficher (&quot;Nombre d&#039;occurences : &quot;, occ)
+Fin Occurence</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>Tableau (virgules)</label>
+                                    <input
+                                        type="text"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="liste"
+                                        value="4, 7, 2, 7, 9, 7, 1"
+                                    >
+                                </div>
+                                                            <div class="exo-field">
+                                    <label>Valeur cherchée</label>
+                                    <input
+                                        type="text"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="cible"
+                                        value="7"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run occurence.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                            <article class="exo-card" data-category="maths" data-id="equation1">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Maths • 1er Degré</span>
+                            <h3>07. Équation ax + b = 0</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Résout une équation linéaire du premier degré avec gestion de a = 0.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 equation1.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algo : equation1
+Déclaration
+    a, b, x : réel
+Début
+    Afficher (&quot;Donner le premier coeff : &quot;)
+    Saisir (a)
+    Afficher (&quot;Donner le second coeff : &quot;)
+    Saisir (b)
+    Si a = 0
+        Alors Si b = 0
+            Alors Afficher (&quot;Ens. Solution est R&quot;)
+            Sinon Afficher (&quot;Ens. Solution vide&quot;)
+        Finsi
+        Sinon
+            x &lt;- -b / a
+            Afficher (&quot;La solution est : &quot;, x)
+    Finsi
+Fin equation1</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>Coef. a</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="a"
+                                        value="4"
+                                    >
+                                </div>
+                                                            <div class="exo-field">
+                                    <label>Coef. b</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="b"
+                                        value="-12"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run equation1.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                            <article class="exo-card" data-category="maths" data-id="equation2">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Maths • Discriminant Δ</span>
+                            <h3>08. Équation ax² + bx + c = 0</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Calcule Δ = b² - 4ac et détermine les racines réelles.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 equation2.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algo : equation2
+Déclaration
+    a, b, c, x, d, x1, x2 : réel
+Début
+    Afficher (&quot;Donner le premier coeff : &quot;)
+    Saisir (a)
+    Afficher (&quot;Donner le deuxieme coeff : &quot;)
+    Saisir (b)
+    Afficher (&quot;Donner le troisieme coeff : &quot;)
+    Saisir (c)
+    Si a = 0
+        Alors Si b = 0
+            Alors Si c = 0
+                Alors Afficher (&quot;Ens solution est R&quot;)
+                Sinon Afficher (&quot;Ens solution vide&quot;)
+            Fin Si
+        Sinon
+            x &lt;- -c / b
+            Afficher (&quot;La solution est : &quot;, x)
+        Fin Si
+    Sinon
+        d &lt;- b * b - 4 * a * c
+        Si d &gt; 0
+            Alors
+                x1 &lt;- (-b + sqrt(d)) / (2 * a)
+                x2 &lt;- (-b - sqrt(d)) / (2 * a)
+                Afficher (&quot;Premiere solution : &quot;, x1)
+                Afficher (&quot;Deuxieme solution : &quot;, x2)
+            Sinon Si d = 0
+                Alors
+                    x &lt;- -b / (2 * a)
+                    Afficher (&quot;Solution double : &quot;, x)
+                Sinon
+                    Afficher (&quot;Pas de solution&quot;)
+            Fin Si
+        Fin Si
+    Fin Si
+Fin equation2</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>a</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="a"
+                                        value="1"
+                                    >
+                                </div>
+                                                            <div class="exo-field">
+                                    <label>b</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="b"
+                                        value="-5"
+                                    >
+                                </div>
+                                                            <div class="exo-field">
+                                    <label>c</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="c"
+                                        value="6"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run equation2.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                            <article class="exo-card" data-category="gestion" data-id="prix">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Gestion • Facturation</span>
+                            <h3>09. Calcul de Prix TTC &amp; Remise</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Calcule le montant HT net après remise puis applique la TVA.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 prix.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algo : prix
+Déclaration
+    tabprix : tableau [10] de reel
+    prixmin, prixmax, moy, mediane, somme : reel
+    i : entier
+Début
+    //saisir et stocker les prix dans le tableau tabprix
+    pour i allant de 1 à 10 faire
+        Afficher (&quot;Saisir le prix : &quot;)
+        Saisir (tabprix[i])
+    Fin pour
+
+    //on détermine le prix min, max et moyen
+    somme &lt;- 0
+    prixmin &lt;- tabprix[1]
+    prixmax &lt;- tabprix[1]
+    pour i allant de 1 à 10 faire
+        Si tabprix[i] &lt; prixmin
+            Alors prixmin &lt;- tabprix[i]
+        Finsi
+        Si tabprix[i] &gt; prixmax
+            Alors prixmax &lt;- tabprix[i]
+        Finsi
+        somme &lt;- somme + tabprix[i]
+    Fin pour
+
+    //on calcule la mediane et la moyenne
+    moy &lt;- somme / 10
+    mediane &lt;- (prixmin + prixmax) / 2
+
+    //on affiche les résultats
+    Afficher (&quot;Le prix min est de : &quot;, prixmin)
+    Afficher (&quot;Le prix max est de : &quot;, prixmax)
+    Afficher (&quot;La moyenne des prix est de : &quot;, moy)
+    Afficher (&quot;La mediane des prix est de : &quot;, mediane)
+Fin</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>Prix HT (€)</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="prixHT"
+                                        value="120"
+                                    >
+                                </div>
+                                                            <div class="exo-field">
+                                    <label>Qté</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="qte"
+                                        value="3"
+                                    >
+                                </div>
+                                                            <div class="exo-field">
+                                    <label>TVA (%)</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="tva"
+                                        value="20"
+                                    >
+                                </div>
+                                                            <div class="exo-field">
+                                    <label>Remise (%)</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="remise"
+                                        value="10"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run prix.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                            <article class="exo-card" data-category="gestion" data-id="le_temps">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Conversions • Temps</span>
+                            <h3>10. Conversion Secondes → H/M/S</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Convertit une durée en secondes vers heures, minutes et secondes.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 Le_temps.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algorithme Le_Temps
+Variables
+    sec, h, m, s : Entier
+Début
+    Lire(sec)
+    h &lt;- sec DIV 3600
+    m &lt;- (sec MOD 3600) DIV 60
+    s &lt;- sec MOD 60
+    Ecrire(h, &quot;h &quot;, m, &quot;m &quot;, s, &quot;s&quot;)
+Fin</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>Secondes</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="secondes"
+                                        value="3725"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run Le_temps.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                            <article class="exo-card" data-category="maths" data-id="rectangle">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Géométrie • Aire</span>
+                            <h3>11. Périmètre &amp; Aire d&#039;un Rectangle</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Calcule le périmètre et la surface d&#039;un rectangle.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 rectangle.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algorithme Rectangle
+Variables
+    L, l : Réel
+Début
+    Lire(L, l)
+    Ecrire(&quot;Périmètre = &quot;, 2*(L+l), &quot; | Aire = &quot;, L*l)
+Fin</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>Longueur (L)</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="longueur"
+                                        value="12"
+                                    >
+                                </div>
+                                                            <div class="exo-field">
+                                    <label>Largeur (l)</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="largeur"
+                                        value="5"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run rectangle.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                            <article class="exo-card" data-category="gestion" data-id="salaire">
+                    <div class="exo-head">
+                        <div>
+                            <span class="tag">Gestion • Paie</span>
+                            <h3>12. Calcul de Salaire Brut &amp; Net</h3>
+                        </div>
+
+                        <div class="lang-switcher">
+                            <button type="button" class="lang-btn active" data-lang="algo">Algo</button>
+                            <button type="button" class="lang-btn" data-lang="cpp">C++</button>
+                            <button type="button" class="lang-btn" data-lang="php">PHP</button>
+                        </div>
+                    </div>
+
+                    <p class="exo-desc">Calcule le salaire brut et déduit le pourcentage de cotisations.</p>
+
+                    <div>
+                        <div class="code-header-bar">
+                            <span class="js-filename">📄 salaire.txt</span>
+                            <div class="code-mini-actions">
+                                <button type="button" class="code-mini-btn js-copy">📋 Copier</button>
+                                <button type="button" class="code-mini-btn js-download">⬇ Fichier</button>
+                            </div>
+                        </div>
+                        <pre class="exo-pre"><code class="js-code">Algorithme Salaire
+Variables
+    h, taux, ch, brut, net : Réel
+Début
+    Lire(h, taux, ch)
+    brut &lt;- h * taux
+    net &lt;- brut * (1 - ch/100)
+    Ecrire(&quot;Brut = &quot;, brut, &quot; | Net = &quot;, net)
+Fin</code></pre>
+                    </div>
+
+                    <div class="exo-runner-box">
+                        <div class="exo-inputs-row">
+                                                            <div class="exo-field">
+                                    <label>Heures</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="heures"
+                                        value="151.67"
+                                    >
+                                </div>
+                                                            <div class="exo-field">
+                                    <label>Taux (€/h)</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="taux"
+                                        value="12.50"
+                                    >
+                                </div>
+                                                            <div class="exo-field">
+                                    <label>Charges (%)</label>
+                                    <input
+                                        type="number"
+                                        step="any"
+                                        class="js-param"
+                                        data-name="charges"
+                                        value="22"
+                                    >
+                                </div>
+                                                    </div>
+
+                        <button type="button" class="run-btn js-run">
+                            ▶ Exécuter en <span class="js-lang-name">Algo</span>
+                        </button>
+
+                        <div class="exo-terminal">
+                            <div class="exo-terminal-bar js-cmd">$ algo-run salaire.txt</div>
+                            <pre class="exo-terminal-out js-out">Prêt à exécuter...</pre>
+                        </div>
+                    </div>
+                </article>
+                    </div>
+    </div>
+</section>
+
+<script>
+const EXERCICES = [{"id":"pair_impair","categorie":"bases","badge":"Bases • Conditions","titre":"01. Nombre Pair ou Impair","description":"Vérifie si un entier est pair ou impair via le modulo 2.","files":{"algo":"pair_impair.txt","cpp":"pair_impair.cpp","php":"pair_impair.php"},"codes":{"algo":"Algo : pair_impair\nDéclaration\n    nb : entier\nDébut\n    Afficher (\u0022Donner un nombre : \u0022)\n    Saisir (nb)\n    Si nb % 2 = 0\n        Alors Afficher (\u0022C\u0027est un nombre pair\u0022)\n        Sinon Afficher (\u0022C\u0027est un nombre impair\u0022)\n    Finsi\nFin pair_impair","cpp":"#include \u003Cstdio.h\u003E\n\nint main() {\n    int nb;\n\n    printf(\u0022Donner un nombre : \u0022);\n    scanf(\u0022%d\u0022, \u0026nb);\n\n    if (nb % 2 == 0) {\n        printf(\u0022C\u0027est un nombre pair\\n\u0022);\n    } else {\n        printf(\u0022C\u0027est un nombre impair\\n\u0022);\n    }\n\n    return 0;\n}","php":"\u003C!DOCTYPE html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n\u003Chead\u003E\n    \u003Cmeta charset=\u0022UTF-8\u0022\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022\u003E\n    \u003Ctitle\u003Epair_impair\u003C\/title\u003E\n\u003C\/head\u003E\n\u003Cbody\u003E\n    \u003Ccenter\u003E\n        \u003Ch1\u003E pair_impair \u003C\/h1\u003E\n\n        \u003Cform method=\u0022post\u0022\u003E\n        Donner un nombre entier : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022nb\u0022\u003E\u003Cbr\u003E\n\n        \u003Cinput type=\u0022submit\u0022 name=\u0022Tester\u0022 value=\u0022Calculer\u0022\u003E\n        \u003C\/form\u003E\n    \n    \u003C?php\n    if (isset($_POST[\u0022Tester\u0022])){\n        \/\/récupération des variables\n        $nb = $_POST[\u0022nb\u0022];\n\n        \/\/Les calculs\n        if ($nb % 2 == 0) {\n            echo\u0022Votre nombre pair.\u0022;\n        } else {\n            echo\u0022Votre nombre impair.\u0022;\n        }\n\n    }\n    ?\u003E\n    \u003C\/center\u003E\n    \n\u003C\/body\u003E\n\u003C\/html\u003E"},"inputs":[{"name":"n","label":"Entier (n)","type":"number","value":"14"}]},{"id":"nombres_pairs","categorie":"bases","badge":"Bases • Boucles","titre":"02. Affichage des Nombres Pairs","description":"Affiche tous les entiers pairs compris entre 0 et une limite N.","files":{"algo":"nombres_pairs.txt","cpp":"nombres_pairs.cpp","php":"nombres_pairs.php"},"codes":{"algo":"Algorithme Nombres_Pairs\nVariables\n    i, max : Entier\nDébut\n    Lire(max)\n    Pour i \u003C- 0 à max Pas 2 Faire\n        Ecrire(i)\n    FinPour\nFin","cpp":"#include \u003Cstdio.h\u003E\n\nint main() {\n    int nb;\n    nb = 2;\n\n    while (nb \u003C= 20) {\n        printf(\u0022Nombre pair : %d\\n\u0022, nb);\n        nb = nb + 2;\n    }\n\n    return 0;\n}","php":"\u003C?php\n$max = 20;\nfor ($i = 0; $i \u003C= $max; $i += 2) {\n    echo $i . \u0022 \u0022;\n}\n?\u003E"},"inputs":[{"name":"max","label":"Limite (N)","type":"number","value":"20"}]},{"id":"table","categorie":"bases","badge":"Bases • Boucles","titre":"03. Table de Multiplication","description":"Affiche la table de multiplication de 1 à 10 pour un nombre donné.","files":{"algo":"table.txt","cpp":"table.cpp","php":"table.php"},"codes":{"algo":"Algo : table\nDéclaration\n    nb, mult, res : entier\nDébut\n    Afficher (\u0022Donner un nombre entier : \u0022)\n    Saisir (nb)\n    Pour mult allant de 1 à 10 faire\n        res \u003C- nb * mult\n        Afficher (mult, \u0022 * \u0022, nb, \u0022 = \u0022, res)\n    Fin pour\nFin table","cpp":"#include \u003Cstdio.h\u003E\n\nint main() {\n    int nb, mult, res;\n\n    printf(\u0022Donner un nombre entier : \u0022);\n    scanf(\u0022%d\u0022, \u0026nb);\n\n    for (mult = 1; mult \u003C= 10; mult++) {\n        res = nb * mult;\n        printf(\u0022%d * %d = %d\\n\u0022, mult, nb, res);\n    }\n\n    return 0;\n}","php":"\u003C?php\n$n = 7;\nfor ($i = 1; $i \u003C= 10; $i++) {\n    echo \u0022$n x $i = \u0022 . ($n * $i) . \u0022\\n\u0022;\n}\n?\u003E"},"inputs":[{"name":"n","label":"Nombre","type":"number","value":"7"}]},{"id":"diviseurs","categorie":"bases","badge":"Bases • Arithmétique","titre":"04. Diviseurs d\u0027un Nombre","description":"Recherche tous les diviseurs entiers positifs d\u0027un nombre.","files":{"algo":"diviseurs.txt","cpp":"diviseurs.cpp","php":"diviseurs.php"},"codes":{"algo":"Algo : diviseurs\nDéclaration\n    nb, div : entier\nDébut\n    Afficher (\u0022Donner un nombre entier : \u0022)\n    Saisir (nb)\n    Pour div allant de 1 à nb faire\n        Si nb % div = 0\n            Alors Afficher (\u0022Diviseur : \u0022, div)\n        Finsi\n    Fin pour\nFin diviseurs","cpp":"#include \u003Cstdio.h\u003E\nint main (){\n    int nb, div;\n    printf(\u0022Donner un nombre entier :\u0022);\n    scanf(\u0022%d\u0022, \u0026nb);\n    for (div = 1 ; div \u003C= nb ; div ++){\n        if (nb % div ==0){\n            printf(\u0022Diviseur : %d\u0022, div);\n        }\n    }\n    return 0;\n}","php":"\u003C?php\n$n = 24;\nfor ($i = 1; $i \u003C= $n; $i++) {\n    if ($n % $i === 0) echo $i . \u0022 \u0022;\n}\n?\u003E"},"inputs":[{"name":"n","label":"Entier positif (n)","type":"number","value":"24"}]},{"id":"moyenne","categorie":"tableaux","badge":"Tableaux • Calculs","titre":"05. Calcul de Moyenne","description":"Calcule la moyenne arithmétique d\u0027une liste de notes sur 20.","files":{"algo":"moyenne.txt","cpp":"moyenne.cpp","php":"moyenne.php"},"codes":{"algo":"Algo : moyenne\nDéclaration\n    n1, n2, n3, s, m : réel\nDébut\n    Afficher (\u0022Note 1 : \u0022)\n    Saisir (n1)\n    Afficher (\u0022Note 2 : \u0022)\n    Saisir (n2)\n    Afficher (\u0022Note 3 : \u0022)\n    Saisir (n3)\n    s \u003C- n1 + n2 + n3\n    m \u003C- s \/ 3\n    Afficher (\u0022La moyenne est : \u0022, m)\nFin moyenne","cpp":"#include \u003Cstdio.h\u003E\n\nint main() {\n    float n1, n2, n3, s, m;\n\n    printf(\u0022Note 1 : \u0022);\n    scanf(\u0022%f\u0022, \u0026n1);\n    printf(\u0022Note 2 : \u0022);\n    scanf(\u0022%f\u0022, \u0026n2);\n    printf(\u0022Note 3 : \u0022);\n    scanf(\u0022%f\u0022, \u0026n3);\n\n    s = n1 + n2 + n3;\n    m = s \/ 3.0;\n\n    printf(\u0022La moyenne est : %.2f\\n\u0022, m);\n    return 0;\n}","php":"\u003C!DOCTYPE html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n\u003Chead\u003E\n    \u003Cmeta charset=\u0022UTF-8\u0022\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022\u003E\n    \u003Ctitle\u003Emoyenne\u003C\/title\u003E\n\u003C\/head\u003E\n\u003Cbody\u003E\n    \u003Ccenter\u003E\n        \u003Ch1\u003EExercice Moyenne des notes\u003C\/h1\u003E\n\n        \u003Cform method=\u0022post\u0022\u003E\n        la première notes : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022n1\u0022\u003E\u003Cbr\u003E\n        la deuxième notes : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022n2\u0022\u003E\u003Cbr\u003E\n        la troisième notes : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022n3\u0022\u003E\u003Cbr\u003E\n\n        \u003Cinput type=\u0022submit\u0022 name=\u0022Calculer\u0022 value=\u0022Calculer\u0022\u003E\n\n        \u003C\/form\u003E\n    \u003C?php\n    if (isset($_POST[\u0022Calculer\u0022])){\n        \/\/récupération des variables\n        $n1 = $_POST[\u0022n1\u0022];\n        $n2 = $_POST[\u0022n2\u0022];\n        $n3 = $_POST[\u0022n3\u0022];\n        \/\/Les calculs\n        $s = $n1 + $n2 + $n3 ;\n        $m = $s \/ 3 ;\n        printf(\u0022\u003Cbr\u003E\u003Cbr\u003ELa moyenne des notes est :%.2f \/ 20.\u0022, $m);\n    }\n    ?\u003E\n\n    \u003C\/center\u003E\n\u003C\/body\u003E\n\u003C\/html\u003E"},"inputs":[{"name":"notes","label":"Notes (séparées par virgules)","type":"text","value":"14, 16.5, 11, 15"}]},{"id":"occurence","categorie":"tableaux","badge":"Tableaux • Recherche","titre":"06. Recherche d\u0027Occurrences","description":"Compte le nombre d\u0027apparitions d\u0027une valeur dans un tableau.","files":{"algo":"occurence.txt","cpp":"occurence.cpp","php":"occurence.php"},"codes":{"algo":"Algo : occurence\nDéclaration\n    tab : tableau[10] de entier\n    i, valeur, occ : entier\nDébut\n    \/\/remplir le tableau\n    Pour i allant de 1 à 10 faire\n        Afficher (\u0022donner un entier\u0022)\n        Saisir (tab[i])\n    Fin pour\n    \/\/demander la valeur à rechercher\n    Afficher (\u0022donner la valeur à rechercher\u0022)\n    Saisir (valeur)\n\n    \/\/compter le nombre d\u0027occurence avec une boucle\n    occ \u003C- 0\n    Pour i allant de 1 à 10 faire\n        Si tab[i] = valeur\n            Alors occ \u003C- occ + 1\n        Finsi\n    Fin pour\n\n\n    Afficher (\u0022Nombre d\u0027occurences : \u0022, occ)\nFin Occurence","cpp":"#include \u003Ciostream\u003E\n#include \u003Cvector\u003E\nusing namespace std;\n\nint main() {\n    vector\u003Cint\u003E tab = {4, 7, 2, 7, 9, 7, 1};\n    int cible = 7, cpt = 0;\n    for (int x : tab) if (x == cible) cpt++;\n    cout \u003C\u003C \u0022Occurrences : \u0022 \u003C\u003C cpt \u003C\u003C endl;\n    return 0;\n}","php":"\u003C!DOCTYPE html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n\u003Chead\u003E\n    \u003Cmeta charset=\u0022UTF-8\u0022\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022\u003E\n    \u003Ctitle\u003EDocument\u003C\/title\u003E\n\u003Ccenter\u003E\n\u003Ch1\u003EOccurence\u003C\/h1\u003E\n\n\u003C\/head\u003E\n\u003Cbody\u003E\n\n\u003C?php\n\/\/ Exercice 1 : nombre d\u0027occurrences d\u0027une valeur dans un tableau (PHP)\n$tab = array(4, 7, 2, 7, 9, 1, 7, 3, 5, 2);\n\n\/\/ afficher le tableau\necho \u0022Tableau : \u0022;\nfor ($i = 0; $i \u003C 10; $i++) {\n    echo $tab[$i] . \u0022 \u0022;\n}\n?\u003E\n\n\u003Cform method=\u0022post\u0022\u003E\n    donner la valeur a rechercher : \u003Cinput type=\u0022number\u0022 name=\u0022valeur\u0022 required\u003E\n    \u003Cinput type=\u0022submit\u0022 value=\u0022Valider\u0022\u003E\n\u003C\/form\u003E\n\n\u003C?php\nif (isset($_POST[\u0027valeur\u0027])) {\n    $valeur = $_POST[\u0027valeur\u0027];\n\n    \/\/ compter le nombre d\u0027occurences avec une boucle\n    $occ = 0;\n    for ($i = 0; $i \u003C 10; $i++) {\n        if ($tab[$i] == $valeur) {\n            $occ++;\n        }\n    }\n\n    \/\/ afficher le nombre d\u0027occurences\n    echo \u0022Nombre d\u0027occurences de $valeur : $occ\u0022;\n}\n?\u003E\n\u003C\/body\u003E"},"inputs":[{"name":"liste","label":"Tableau (virgules)","type":"text","value":"4, 7, 2, 7, 9, 7, 1"},{"name":"cible","label":"Valeur cherchée","type":"text","value":"7"}]},{"id":"equation1","categorie":"maths","badge":"Maths • 1er Degré","titre":"07. Équation ax + b = 0","description":"Résout une équation linéaire du premier degré avec gestion de a = 0.","files":{"algo":"equation1.txt","cpp":"equation1.cpp","php":"equation.php"},"codes":{"algo":"Algo : equation1\nDéclaration\n    a, b, x : réel\nDébut\n    Afficher (\u0022Donner le premier coeff : \u0022)\n    Saisir (a)\n    Afficher (\u0022Donner le second coeff : \u0022)\n    Saisir (b)\n    Si a = 0\n        Alors Si b = 0\n            Alors Afficher (\u0022Ens. Solution est R\u0022)\n            Sinon Afficher (\u0022Ens. Solution vide\u0022)\n        Finsi\n        Sinon\n            x \u003C- -b \/ a\n            Afficher (\u0022La solution est : \u0022, x)\n    Finsi\nFin equation1","cpp":"#include \u003Cstdio.h\u003E\n#include \u003Cmath.h\u003E\n \nint main() {\n    float a, b, c, d, x, x1, x2;\n    printf(\u0022Donner les 3 coefficients : \u0022);\n    scanf(\u0022%f %f %f\u0022, \u0026a, \u0026b, \u0026c);\n    if (a == 0){\n    \tif(b == 0){\n    \t\tif(c == 0){\n    \t\t\tprintf(\u0022ensemble des solutions R\\n\u0022);\n\t\t\t} else {\n\t\t\t\tprintf(\u0022ensemble des solutions est vide\\n\u0022);\n\t\t\t}\n\t\t} else{\n\t\t\tx= -c\/b;\n\t\t\tprintf(\u0022solution:%f\u0022,x);\n\t\t}\n\t} else {\n\t\td= b*b-4*a*c;\n\t\tif (d\u003E0){\n\t\t\tx1 = (-b-sqrt(d))\/2*a;\n\t\t\tx2 = (-b+sqrt(d))\/2*a;\n\t\t\tprintf(\u0022Premiere solution : %f\u0022, x1);\n            printf(\u0022Deuxieme solution : %f\u0022, x2);\n\t\t} else if(d == 0){\n\t\t\tx=-b\/2*a;\n\t\t\tprintf(\u0022solution x:%f\u0022,x);\n\t\t}else{\n\t\t\tprintf(\u0022pas de solution\\n\u0022);\n\t\t}\n\t}\n\treturn 0;\n}","php":"\u003C!DOCTYPE html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n\u003Chead\u003E\n    \u003Cmeta charset=\u0022UTF-8\u0022\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022\u003E\n    \u003Ctitle\u003Eequation\u003C\/title\u003E\n\u003C\/head\u003E\n\u003Cbody\u003E\n    \u003Ccenter\u003E\n        \u003Ch1\u003E Exercice Equation Premier degré \u003C\/h1\u003E\n        \u003Cform method=\u0022post\u0022\u003E\n\n            Premier coeff : \u003Cbr\u003E\n            \u003Cinput type=\u0022text\u0022 name=\u0022a\u0022\u003E\u003Cbr\u003E\n\n            Second coeff : \u003Cbr\u003E\n            \u003Cinput type=\u0022text\u0022 name=\u0022b\u0022\u003E\u003Cbr\u003E\n\n            \u003Cinput type=\u0022submit\u0022 name=\u0022Resoudre\u0022 value=\u0022Calculer\u0022\u003E\n        \u003C\/form\u003E\n    \n    \u003C?php\n    if (isset($_POST[\u0022Resoudre\u0022])){\n        \/\/récupération des variables\n        $a = $_POST[\u0022a\u0022];\n        $b = $_POST[\u0022b\u0022];\n\n        \/\/Les calculs\n        if ($a == 0) {\n            if($b == 0) {\n                echo\u0022Ens. des solutions est R\u0022;\n            } else{\n                echo\u0022Ens. des solutions est vide\u0022;\n            }\n        } else{\n            $x = -$b\/ $a;\n            printf(\u0022la solution est : %f\u0022, $x);\n        }\n    }\n    ?\u003E\n    \u003C\/center\u003E\n    \n\u003C\/body\u003E\n\u003C\/html\u003E"},"inputs":[{"name":"a","label":"Coef. a","type":"number","value":"4"},{"name":"b","label":"Coef. b","type":"number","value":"-12"}]},{"id":"equation2","categorie":"maths","badge":"Maths • Discriminant Δ","titre":"08. Équation ax² + bx + c = 0","description":"Calcule Δ = b² - 4ac et détermine les racines réelles.","files":{"algo":"equation2.txt","cpp":"equation2.cpp","php":"equation2.php"},"codes":{"algo":"Algo : equation2\nDéclaration\n    a, b, c, x, d, x1, x2 : réel\nDébut\n    Afficher (\u0022Donner le premier coeff : \u0022)\n    Saisir (a)\n    Afficher (\u0022Donner le deuxieme coeff : \u0022)\n    Saisir (b)\n    Afficher (\u0022Donner le troisieme coeff : \u0022)\n    Saisir (c)\n    Si a = 0\n        Alors Si b = 0\n            Alors Si c = 0\n                Alors Afficher (\u0022Ens solution est R\u0022)\n                Sinon Afficher (\u0022Ens solution vide\u0022)\n            Fin Si\n        Sinon\n            x \u003C- -c \/ b\n            Afficher (\u0022La solution est : \u0022, x)\n        Fin Si\n    Sinon\n        d \u003C- b * b - 4 * a * c\n        Si d \u003E 0\n            Alors\n                x1 \u003C- (-b + sqrt(d)) \/ (2 * a)\n                x2 \u003C- (-b - sqrt(d)) \/ (2 * a)\n                Afficher (\u0022Premiere solution : \u0022, x1)\n                Afficher (\u0022Deuxieme solution : \u0022, x2)\n            Sinon Si d = 0\n                Alors\n                    x \u003C- -b \/ (2 * a)\n                    Afficher (\u0022Solution double : \u0022, x)\n                Sinon\n                    Afficher (\u0022Pas de solution\u0022)\n            Fin Si\n        Fin Si\n    Fin Si\nFin equation2","cpp":"#include \u003Cstdio.h\u003E\n#include \u003Cmath.h\u003E\n\nint main() {\n    float a, b, c, x, d, x1, x2;\n\n    printf(\u0022Donner le premier coeff : \u0022);\n    scanf(\u0022%f\u0022, \u0026a);\n    printf(\u0022Donner le deuxieme coeff : \u0022);\n    scanf(\u0022%f\u0022, \u0026b);\n    printf(\u0022Donner le troisieme coeff : \u0022);\n    scanf(\u0022%f\u0022, \u0026c);\n\n    if (a == 0) {\n        if (b == 0) {\n            if (c == 0) {\n                printf(\u0022Ens solution est R\\n\u0022);\n            } else {\n                printf(\u0022Ens solution vide\\n\u0022);\n            }\n        } else {\n            x = -c \/ b;\n            printf(\u0022La solution est : %f\\n\u0022, x);\n        }\n    } else {\n        d = b * b - 4 * a * c;\n        if (d \u003E 0) {\n            x1 = (-b + sqrt(d)) \/ (2 * a);\n            x2 = (-b - sqrt(d)) \/ (2 * a);\n            printf(\u0022Premiere solution : %f\\n\u0022, x1);\n            printf(\u0022Deuxieme solution : %f\\n\u0022, x2);\n        } else if (d == 0) {\n            x = -b \/ (2 * a);\n            printf(\u0022Solution double : %f\\n\u0022, x);\n        } else {\n            printf(\u0022Pas de solution\\n\u0022);\n        }\n    }\n\n    return 0;\n}","php":"\u003C!DOCTYPE html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n\u003Chead\u003E\n    \u003Cmeta charset=\u0022UTF-8\u0022\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022\u003E\n    \u003Ctitle\u003Eequation2\u003C\/title\u003E\n\u003C\/head\u003E\n\u003Cbody\u003E\n\u003Ccenter\u003E\n    \u003Ch1\u003EExercice equation 2\u003C\/h1\u003E\n    \u003Cform method=\u0022post\u0022\u003E\n        premier coeff : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022a\u0022\u003E \u003Cbr\u003E\n        deuxieme coeff : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022b\u0022\u003E \u003Cbr\u003E\n        troisieme coeff : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022c\u0022\u003E \u003Cbr\u003E\n    \u003Cinput type=\u0022submit\u0022 name=\u0022resoudre\u0022 value=\u0022resoudre\u0022\u003E\n\u003C\/form\u003E\n \n\u003C?php\nif (isset($_POST[\u0022resoudre\u0022])) {\n    $a = $_POST[\u0022a\u0022];\n    $b = $_POST[\u0022b\u0022];\n    $c = $_POST[\u0022c\u0022];\n    if ($a == 0){\n        if($b == 0){\n            if($c == 0){\n                printf(\u0022ensemble des solutions R\u0022);\n            } else {\n                printf(\u0022ensemble des solutions est vide\u0022);\n            }\n        } else{\n            $x= -$c\/$b;\n            printf(\u0022solution:%f\u0022,$x);\n        }\n    } else {\n        $d= $b*$b-4*$a*$c;\n        if ($d\u003E0){\n            $x1 = (-$b-sqrt($d))\/2*$a;\n            $x2 = (-$b+sqrt($d))\/2*$a;\n            printf(\u0022Premiere solution : %f\u0022, $x1);\n            printf(\u0022Deuxieme solution : %f\u0022, $x2);\n        } else if($d == 0){\n            $x=-$b\/2*$a;\n            printf(\u0022solution x:%f\u0022,$x);\n        }else{\n            printf(\u0022pas de solution\u0022);\n        }\n    }\n \n}\n \n?\u003E\n \n\u003C\/center\u003E\n\u003C\/body\u003E\n\u003C\/html\u003E"},"inputs":[{"name":"a","label":"a","type":"number","value":"1"},{"name":"b","label":"b","type":"number","value":"-5"},{"name":"c","label":"c","type":"number","value":"6"}]},{"id":"prix","categorie":"gestion","badge":"Gestion • Facturation","titre":"09. Calcul de Prix TTC \u0026 Remise","description":"Calcule le montant HT net après remise puis applique la TVA.","files":{"algo":"prix.txt","cpp":"prix.cpp","php":"prix.php"},"codes":{"algo":"Algo : prix\nDéclaration\n    tabprix : tableau [10] de reel\n    prixmin, prixmax, moy, mediane, somme : reel\n    i : entier\nDébut\n    \/\/saisir et stocker les prix dans le tableau tabprix\n    pour i allant de 1 à 10 faire\n        Afficher (\u0022Saisir le prix : \u0022)\n        Saisir (tabprix[i])\n    Fin pour\n\n    \/\/on détermine le prix min, max et moyen\n    somme \u003C- 0\n    prixmin \u003C- tabprix[1]\n    prixmax \u003C- tabprix[1]\n    pour i allant de 1 à 10 faire\n        Si tabprix[i] \u003C prixmin\n            Alors prixmin \u003C- tabprix[i]\n        Finsi\n        Si tabprix[i] \u003E prixmax\n            Alors prixmax \u003C- tabprix[i]\n        Finsi\n        somme \u003C- somme + tabprix[i]\n    Fin pour\n\n    \/\/on calcule la mediane et la moyenne\n    moy \u003C- somme \/ 10\n    mediane \u003C- (prixmin + prixmax) \/ 2\n\n    \/\/on affiche les résultats\n    Afficher (\u0022Le prix min est de : \u0022, prixmin)\n    Afficher (\u0022Le prix max est de : \u0022, prixmax)\n    Afficher (\u0022La moyenne des prix est de : \u0022, moy)\n    Afficher (\u0022La mediane des prix est de : \u0022, mediane)\nFin","cpp":"#include \u003Cstdio.h\u003E\n\nint main() {\n    float tabprix[10];\n    float prixmin, prixmax, moy, mediane, somme;\n    int i;\n\n    \/\/ saisir et stocker les prix dans le tableau tabprix\n    for (i = 0; i \u003C 10; i++) {\n        printf(\u0022Saisir le prix %d : \u0022, i + 1);\n        scanf(\u0022%f\u0022, \u0026tabprix[i]);\n    }\n\n    \/\/ on détermine le prix min, max et moyen\n    somme = 0;\n    prixmin = tabprix[0];\n    prixmax = tabprix[0];\n    for (i = 0; i \u003C 10; i++) {\n        if (tabprix[i] \u003C prixmin) {\n            prixmin = tabprix[i];\n        }\n        if (tabprix[i] \u003E prixmax) {\n            prixmax = tabprix[i];\n        }\n        somme = somme + tabprix[i];\n    }\n\n    \/\/ on calcule la mediane et la moyenne\n    moy = somme \/ 10;\n    mediane = (prixmin + prixmax) \/ 2;\n\n    \/\/ on affiche les résultats\n    printf(\u0022Le prix min est de : %.2f\\n\u0022, prixmin);\n    printf(\u0022Le prix max est de : %.2f\\n\u0022, prixmax);\n    printf(\u0022La moyenne des prix est de : %.2f\\n\u0022, moy);\n    printf(\u0022La mediane des prix est de : %.2f\\n\u0022, mediane);\n\n    return 0;\n}","php":"\u003C!DOCTYPE html\u003E\n\u003Chtml\u003E\n\u003Chead\u003E\n    \u003Cmeta charset=\u0022utf-8\u0022\u003E\n    \u003Ctitle\u003EExercice 2 - Prix\u003C\/title\u003E\n\u003C\/head\u003E\n\u003Cbody\u003E\n\u003Ccenter\u003E\n    \u003Ch1\u003EExercice 2 : Prix\u003C\/h1\u003E\n\n    \u003Cform method=\u0022post\u0022\u003E\n        Donner les 10 prix séparés par (;) : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022tabPrix\u0022\u003E \u003Cbr\u003E\n        \u003Cinput type=\u0022submit\u0022 name=\u0022Valider\u0022 value=\u0022Valider\u0022\u003E\n    \u003C\/form\u003E\n\n    \u003C?php\n    if (isset($_POST[\u0027Valider\u0027])) {\n        $tabprix = explode(\u0022;\u0022, $_POST[\u0027tabPrix\u0027]);\n\n        $somme = 0;\n        $prixmin = $tabprix[0];\n        $prixmax = $tabprix[0];\n        for ($i = 0; $i \u003C 10; $i++) {\n            if ($tabprix[$i] \u003C $prixmin) {\n                $prixmin = $tabprix[$i];\n            }\n            if ($tabprix[$i] \u003E $prixmax) {\n                $prixmax = $tabprix[$i];\n            }\n            $somme = $somme + $tabprix[$i];\n        }\n        $moy = $somme \/ 10;\n        $mediane = ($prixmin + $prixmax) \/ 2;\n        printf(\u0022Le prix min est de : %f \u003Cbr\u003E\u0022, $prixmin);\n        printf(\u0022Le prix max est de : %f \u003Cbr\u003E\u0022, $prixmax);\n        printf(\u0022La moyenne des prix est de : %f \u003Cbr\u003E\u0022, $moy);\n        printf(\u0022La mediane des prix est de : %f \u003Cbr\u003E\u0022, $mediane);\n    }\n    ?\u003E\n\u003C\/center\u003E\n\u003C\/body\u003E\n\u003C\/html\u003E"},"inputs":[{"name":"prixHT","label":"Prix HT (€)","type":"number","value":"120"},{"name":"qte","label":"Qté","type":"number","value":"3"},{"name":"tva","label":"TVA (%)","type":"number","value":"20"},{"name":"remise","label":"Remise (%)","type":"number","value":"10"}]},{"id":"le_temps","categorie":"gestion","badge":"Conversions • Temps","titre":"10. Conversion Secondes → H\/M\/S","description":"Convertit une durée en secondes vers heures, minutes et secondes.","files":{"algo":"Le_temps.txt","cpp":"Le_temps.cpp","php":"Le_temps.php"},"codes":{"algo":"Algorithme Le_Temps\nVariables\n    sec, h, m, s : Entier\nDébut\n    Lire(sec)\n    h \u003C- sec DIV 3600\n    m \u003C- (sec MOD 3600) DIV 60\n    s \u003C- sec MOD 60\n    Ecrire(h, \u0022h \u0022, m, \u0022m \u0022, s, \u0022s\u0022)\nFin","cpp":"#include \u003Ciostream\u003E\nusing namespace std;\n\nint main() {\n    int sec = 3725;\n    cout \u003C\u003C sec\/3600 \u003C\u003C \u0022h \u0022 \u003C\u003C (sec%3600)\/60 \u003C\u003C \u0022m \u0022 \u003C\u003C sec%60 \u003C\u003C \u0022s\u0022;\n    return 0;\n}","php":"\u003C!DOCTYPE html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n\u003Chead\u003E\n    \u003Cmeta charset=\u0022UTF-8\u0022\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022\u003E\n    \u003Ctitle\u003ELe temps\u003C\/title\u003E\n\u003C\/head\u003E\n\u003Cbody\u003E\n    \u003Ccenter\u003E\n        \u003Ch1\u003E Exercice Temps \u003C\/h1\u003E\n\n        \u003Cform method=\u0022post\u0022\u003E\n        Les heure : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022h\u0022\u003E\u003Cbr\u003E\n        Les minute : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022m\u0022\u003E\u003Cbr\u003E\n        Les seconde : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022s\u0022\u003E\u003Cbr\u003E\n\n        \u003Cinput type=\u0022submit\u0022 name=\u0022Calculer\u0022 value=\u0022Calculer\u0022\u003E\n        \u003C\/form\u003E\n\n    \u003C?php\n    if (isset($_POST[\u0022Calculer\u0022])){\n        \/\/récupération des variables\n        $h = $_POST[\u0022h\u0022];\n        $m = $_POST[\u0022m\u0022];\n        $s = $_POST[\u0022s\u0022];\n\n        \/\/Les calculs\n        $t = $h * 3600 + $m * 60 + $s;\n        printf(\u0022\u003Cbr\u003ELe temps total est :%.d secondes\u0022, $t);\n    }\n    ?\u003E\n\n    \u003C\/center\u003E\n\u003C\/body\u003E\n\u003C\/html\u003E"},"inputs":[{"name":"secondes","label":"Secondes","type":"number","value":"3725"}]},{"id":"rectangle","categorie":"maths","badge":"Géométrie • Aire","titre":"11. Périmètre \u0026 Aire d\u0027un Rectangle","description":"Calcule le périmètre et la surface d\u0027un rectangle.","files":{"algo":"rectangle.txt","cpp":"rectangle.cpp","php":"rectangle.php"},"codes":{"algo":"Algorithme Rectangle\nVariables\n    L, l : Réel\nDébut\n    Lire(L, l)\n    Ecrire(\u0022Périmètre = \u0022, 2*(L+l), \u0022 | Aire = \u0022, L*l)\nFin","cpp":"#include \u003Ciostream\u003E\nusing namespace std;\n\nint main() {\n    double L = 12, l = 5;\n    cout \u003C\u003C \u0022Périmètre : \u0022 \u003C\u003C 2*(L+l) \u003C\u003C \u0022 | Aire : \u0022 \u003C\u003C L*l;\n    return 0;\n}","php":"\u003C!DOCTYPE html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n\u003Chead\u003E\n    \u003Cmeta charset=\u0022UTF-8\u0022\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022\u003E\n    \u003Ctitle\u003ERectangle\u003C\/title\u003E\n\u003C\/head\u003E\n\u003Cbody\u003E\n    \u003Ccenter\u003E\n        \u003Ch1\u003E Exercice Rectangle \u003C\/h1\u003E\n\n        \u003Cform method=\u0022post\u0022\u003E\n        La longeur : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022lg\u0022\u003E\u003Cbr\u003E\n        La largeur : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022lr\u0022\u003E\u003Cbr\u003E\n\n        \u003Cinput type=\u0022submit\u0022 name=\u0022Calculer\u0022 value=\u0022Calculer\u0022\u003E\n        \u003C\/form\u003E\n\n    \u003C?php\n    if (isset($_POST[\u0022Calculer\u0022])){\n        \/\/récupération des variables\n        $lg = $_POST[\u0022lg\u0022];\n        $lr = $_POST[\u0022lr\u0022];\n\n        \/\/Les calculs\n        $s = $lg * $lr ;\n        $p = 2 * ($lg * $lr) ;\n        printf(\u0022\u003Cbr\u003ELa surface est :%.2f.\u0022, $s);\n        printf(\u0022\u003Cbr\u003ELe perimètre est :%.2f.\u0022, $p);\n    }\n    ?\u003E\n\n    \u003C\/center\u003E\n\u003C\/body\u003E\n\u003C\/html\u003E"},"inputs":[{"name":"longueur","label":"Longueur (L)","type":"number","value":"12"},{"name":"largeur","label":"Largeur (l)","type":"number","value":"5"}]},{"id":"salaire","categorie":"gestion","badge":"Gestion • Paie","titre":"12. Calcul de Salaire Brut \u0026 Net","description":"Calcule le salaire brut et déduit le pourcentage de cotisations.","files":{"algo":"salaire.txt","cpp":"salaire.cpp","php":"salaire.php"},"codes":{"algo":"Algorithme Salaire\nVariables\n    h, taux, ch, brut, net : Réel\nDébut\n    Lire(h, taux, ch)\n    brut \u003C- h * taux\n    net \u003C- brut * (1 - ch\/100)\n    Ecrire(\u0022Brut = \u0022, brut, \u0022 | Net = \u0022, net)\nFin","cpp":"#include \u003Ciostream\u003E\nusing namespace std;\n\nint main() {\n    double h = 151.67, taux = 12.50, ch = 22;\n    double brut = h * taux;\n    cout \u003C\u003C \u0022Brut : \u0022 \u003C\u003C brut \u003C\u003C \u0022 | Net : \u0022 \u003C\u003C brut * (1 - ch\/100.0);\n    return 0;\n}","php":"\u003C!DOCTYPE html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n\u003Chead\u003E\n    \u003Cmeta charset=\u0022UTF-8\u0022\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022\u003E\n    \u003Ctitle\u003Esalaire\u003C\/title\u003E\n\u003C\/head\u003E\n\u003Cbody\u003E\n    \u003Ccenter\u003E\n        \u003Ch1\u003E Exercice salaire \u003C\/h1\u003E\n\n        \u003Cform method=\u0022post\u0022\u003E\n        Heures par jour : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022nbh\u0022\u003E\u003Cbr\u003E\n        Jours par tarif : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022nbj\u0022\u003E\u003Cbr\u003E\n        Tarif  Horaire : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022th\u0022\u003E\u003Cbr\u003E\n        bénifice mensuel : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022benef\u0022\u003E\u003Cbr\u003E\n        Pourcentage : \u003Cbr\u003E\n        \u003Cinput type=\u0022text\u0022 name=\u0022pourcent\u0022\u003E\u003Cbr\u003E\n\n        \u003Cinput type=\u0022submit\u0022 name=\u0022Calculer\u0022 value=\u0022Calculer\u0022\u003E\n        \u003C\/form\u003E\n\n    \u003C?php\n    if (isset($_POST[\u0022Calculer\u0022])){\n        \/\/récupération des variables\n        $nbh = $_POST[\u0022nbh\u0022];\n        $nbj = $_POST[\u0022nbj\u0022];\n        $th = $_POST[\u0022th\u0022];\n        $benef = $_POST[\u0022benef\u0022];\n        $pourcent = $_POST[\u0022pourcent\u0022];\n\n        \/\/Les calculs\n        $salaire = $nbh * $nbj * $th * $benef * $pourcent \/100;\n        printf(\u0022\u003Cbr\u003ELe salaire mensuel est :%.2f euros\u0022, $salaire);\n    }\n    ?\u003E\n\n    \u003C\/center\u003E\n\u003C\/body\u003E\n\u003C\/html\u003E"},"inputs":[{"name":"heures","label":"Heures","type":"number","value":"151.67"},{"name":"taux","label":"Taux (€\/h)","type":"number","value":"12.50"},{"name":"charges","label":"Charges (%)","type":"number","value":"22"}]}];
+const EXO_BY_ID = {};
+EXERCICES.forEach(e => { EXO_BY_ID[e.id] = e; });
+
+function runLogic(id, p) {
+    switch (id) {
+        case 'pair_impair': {
+            const n = parseInt(p.n, 10);
+            if (isNaN(n)) return 'Erreur : entrez un entier valide.';
+            return `Entier saisi : ${n}\nRésultat : ${n} est un nombre ${n % 2 === 0 ? 'PAIR' : 'IMPAIR'}.`;
+        }
+        case 'nombres_pairs': {
+            const max = parseInt(p.max, 10);
+            if (isNaN(max) || max < 0) return 'Erreur : entrez une limite positive.';
+            const arr = [];
+            for (let i = 0; i <= max; i += 2) arr.push(i);
+            return `Nombres pairs (0 à ${max}) :\n${arr.join(' ')}`;
+        }
+        case 'table': {
+            const n = parseFloat(p.n);
+            if (isNaN(n)) return 'Erreur : nombre invalide.';
+            const lines = [];
+            for (let i = 1; i <= 10; i++) lines.push(`${n} x ${i} = ${Number((n * i).toFixed(4))}`);
+            return lines.join('\n');
+        }
+        case 'diviseurs': {
+            const n = parseInt(p.n, 10);
+            if (isNaN(n) || n <= 0) return 'Erreur : entrez un entier strictement positif.';
+            const divs = [];
+            for (let i = 1; i <= n; i++) if (n % i === 0) divs.push(i);
+            return `Diviseurs de ${n} (${divs.length}) :\n${divs.join(', ')}`;
+        }
+        case 'moyenne': {
+            const notes = p.notes.split(/[,;\s]+/).map(Number).filter(v => !isNaN(v));
+            if (!notes.length) return 'Erreur : entrez au moins une note.';
+            const avg = notes.reduce((a, b) => a + b, 0) / notes.length;
+            const mention = avg >= 16 ? 'Très Bien' : avg >= 14 ? 'Bien' : avg >= 12 ? 'Assez Bien' : avg >= 10 ? 'Admis' : 'Ajourné';
+            return `Notes (${notes.length}) : ${notes.join(' | ')}\nMoyenne : ${avg.toFixed(2)} / 20 (${mention})`;
+        }
+        case 'occurence': {
+            const list = p.liste.split(/[,;\s]+/).map(s => s.trim()).filter(Boolean);
+            const target = p.cible.trim();
+            if (!list.length || !target) return 'Erreur : remplissez le tableau et la valeur.';
+            const count = list.filter(x => x === target).length;
+            return `Tableau : [${list.join(', ')}]\n"${target}" apparaît ${count} fois.`;
+        }
+        case 'equation1': {
+            const a = parseFloat(p.a), b = parseFloat(p.b);
+            if (isNaN(a) || isNaN(b)) return 'Erreur : coefficients invalides.';
+            if (a === 0) return b === 0 ? 'Infinité de solutions (R)' : 'Aucune solution (impossible)';
+            return `Équation : ${a}x + (${b}) = 0\nSolution : x = ${Number((-b / a).toFixed(4))}`;
+        }
+        case 'equation2': {
+            const a = parseFloat(p.a), b = parseFloat(p.b), c = parseFloat(p.c);
+            if (isNaN(a) || isNaN(b) || isNaN(c)) return 'Erreur : coefficients invalides.';
+            if (a === 0) return runLogic('equation1', { a: b, b: c });
+            const d = b * b - 4 * a * c;
+            if (d < 0) return `Δ = ${Number(d.toFixed(4))} (< 0)\nAucune solution réelle.`;
+            if (d === 0) return `Δ = 0\nSolution double : x0 = ${Number((-b / (2 * a)).toFixed(4))}`;
+            const x1 = (-b - Math.sqrt(d)) / (2 * a);
+            const x2 = (-b + Math.sqrt(d)) / (2 * a);
+            return `Δ = ${Number(d.toFixed(4))} (> 0)\nx1 = ${Number(x1.toFixed(4))}  |  x2 = ${Number(x2.toFixed(4))}`;
+        }
+        case 'prix': {
+            const ht = parseFloat(p.prixHT), qte = parseFloat(p.qte), tva = parseFloat(p.tva), rem = parseFloat(p.remise);
+            if ([ht, qte, tva, rem].some(isNaN)) return 'Erreur : valeurs invalides.';
+            const netHT = (ht * qte) * (1 - rem / 100);
+            const ttc = netHT * (1 + tva / 100);
+            return `Total HT net : ${netHT.toFixed(2)} €\nTotal TTC (${tva}% TVA) : ${ttc.toFixed(2)} €`;
+        }
+        case 'le_temps': {
+            const total = parseInt(p.secondes, 10);
+            if (isNaN(total) || total < 0) return 'Erreur : secondes invalides.';
+            const h = Math.floor(total / 3600);
+            const m = Math.floor((total % 3600) / 60);
+            const s = total % 60;
+            return `${total} s = ${h}h ${m}min ${s}s`;
+        }
+        case 'rectangle': {
+            const L = parseFloat(p.longueur), l = parseFloat(p.largeur);
+            if (isNaN(L) || isNaN(l) || L <= 0 || l <= 0) return 'Erreur : dimensions invalides.';
+            return `Périmètre = ${Number((2 * (L + l)).toFixed(4))}  |  Aire = ${Number((L * l).toFixed(4))}`;
+        }
+        case 'salaire': {
+            const h = parseFloat(p.heures), taux = parseFloat(p.taux), ch = parseFloat(p.charges);
+            if ([h, taux, ch].some(isNaN)) return 'Erreur : valeurs invalides.';
+            const brut = h * taux;
+            const net = brut * (1 - ch / 100);
+            return `Salaire Brut : ${brut.toFixed(2)} €\nSalaire Net (-${ch}%) : ${net.toFixed(2)} €`;
+        }
+        default:
+            return 'Exécution terminée.';
+    }
+}
+
+document.querySelectorAll('.exo-card').forEach(card => {
+    const id = card.dataset.id;
+    const exo = EXO_BY_ID[id];
+    if (!exo) return;
+
+    let currentLang = 'algo';
+    const codeEl = card.querySelector('.js-code');
+    const fnameEl = card.querySelector('.js-filename');
+    const langNameEl = card.querySelector('.js-lang-name');
+    const cmdEl = card.querySelector('.js-cmd');
+    const outEl = card.querySelector('.js-out');
+
+    function executeCurrent() {
+        const params = {};
+        card.querySelectorAll('.js-param').forEach(inp => {
+            params[inp.dataset.name] = inp.value;
+        });
+        const label = currentLang === 'algo' ? 'Algo' : currentLang === 'cpp' ? 'C++' : 'PHP';
+        const res = runLogic(id, params);
+        outEl.textContent = `[Exécution ${label} — ${exo.files[currentLang]}]\n${res}`;
+    }
+
+    function setLanguage(lang, autoRun = true) {
+        currentLang = lang;
+        const file = exo.files[lang];
+        const label = lang === 'algo' ? 'Algo' : lang === 'cpp' ? 'C++' : 'PHP';
+
+        codeEl.textContent = exo.codes[lang];
+        fnameEl.textContent = `📄 ${file}`;
+        langNameEl.textContent = label;
+
+        if (lang === 'algo') cmdEl.textContent = `$ algo-run ${file}`;
+        if (lang === 'cpp')  cmdEl.textContent = `$ g++ ${file} -o prog && ./prog`;
+        if (lang === 'php')  cmdEl.textContent = `$ php ${file}`;
+
+        if (autoRun) executeCurrent();
+    }
+
+    card.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            card.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            setLanguage(btn.dataset.lang, true);
+        });
+    });
+
+    card.querySelector('.js-run').addEventListener('click', executeCurrent);
+    card.querySelectorAll('.js-param').forEach(inp => {
+        inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') executeCurrent();
+        });
+    });
+
+    card.querySelector('.js-copy').addEventListener('click', e => {
+        navigator.clipboard.writeText(exo.codes[currentLang]).then(() => {
+            const btn = e.currentTarget;
+            const prev = btn.textContent;
+            btn.textContent = '✅ Copié';
+            setTimeout(() => { btn.textContent = prev; }, 1500);
+        });
+    });
+
+    card.querySelector('.js-download').addEventListener('click', () => {
+        const blob = new Blob([exo.codes[currentLang]], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = exo.files[currentLang];
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+    });
+});
+
+document.querySelectorAll('#tpFilters .tp-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('#tpFilters .tp-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.exo-card').forEach(card => {
+            card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+        });
+    });
+});
+</script>
+
+</main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>© 2026 Portfolio Dorian JACQUES — BTS SIO SISR (MediaSchool IRIS, Paris 17e)</p>
+            <div class="footer-actions">
+                <a href="https://www.linkedin.com/in/dorian-jacques-4210a6373/" target="_blank" rel="noopener noreferrer" class="btn btn-social btn-linkedin btn-sm">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/Dorian-JACQUES" target="_blank" rel="noopener noreferrer" class="btn btn-social btn-github btn-sm">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+                    GitHub
+                </a>
+                <a href="profil.html#cv-section" class="btn btn-outline btn-sm">Mon CV</a>
+                <a href="contact.html" class="btn btn-primary btn-sm">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+            });
+        }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>
